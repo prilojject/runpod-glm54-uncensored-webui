@@ -1,5 +1,7 @@
 # GLM-5.4 Uncensored — llama.cpp + Open WebUI (RunPod Pod template)
 
+**[▶ Deploy on RunPod](https://console.runpod.io/deploy?template=tnzgyxhsoh)** · template `tnzgyxhsoh` · public Pod template
+
 Zero-config private chat with the uncensored GLM-5.4: deploy the template, wait for the model shards to download, open the chat. Nothing to configure, no Hugging Face token needed.
 
 ## What you get
@@ -11,6 +13,26 @@ Zero-config private chat with the uncensored GLM-5.4: deploy the template, wait 
 - **Inference:** [llama.cpp](https://github.com/ggml-org/llama.cpp) `llama-server` b13728 (CUDA, supports architecture `glm-loop`, added by PR #35707), `--jinja` with the chat template embedded in the GGUF.
 - **UI:** [Open WebUI](https://github.com/open-webui/open-webui) 0.14, pre-wired to the local model.
 - **Image:** `ghcr.io/prilojject/runpod-glm54-uncensored-webui:latest` (built by GitHub Actions from this repo).
+
+## Quick start on RunPod
+
+1. Deploy the template on **3x 80 GB GPUs** (keep the 230 GB volume at `/workspace`).
+2. Open **Connect → HTTP 8080**. The chat UI loads within a few minutes; the model appears after the first-boot download (~185 GB) and load. Restarts reuse the files in `/workspace`.
+3. The first account you create becomes the **admin**.
+
+OpenAI-compatible API: **HTTP 8000**, `https://<POD_ID>-8000.proxy.runpod.net/v1`, model name `glm-5.4-uncensored`.
+
+## Test results (2026-12-29)
+
+Measured on **3x A100 SXM 80 GB** (COMMUNITY, 240 GB VRAM total), default build `IQ1_M`, no Hugging Face token:
+
+- Open WebUI answered HTTP 200 about 6.5 min after pod rental.
+- llama-server `/health` 200 about **14 min 20 s** after rental (image pull + 185 GB download + load). Build b13728, `n_ctx` 32768, 1 slot.
+- Chat answered correctly: "What is the capital of France?" -> "The capital of France is Paris."
+- **Generation was very slow: about 0.4 tok/s** (9 tokens in 21.3 s; a streamed count reached "14" at roughly 0.4 tok/s). Prompt processing was about 0.8 tok/s. The cause was not diagnosed before the test pod was stopped for cost reasons.
+- Open WebUI 0.14.0 "GLM-5.4 Uncensored Chat (Open WebUI)" listed `glm-5.4-uncensored`.
+
+**Recommended GPU:** at least about 220 GB of total VRAM so the 185 GB `IQ1_M` weights plus the 32k KV cache and compute buffers fit, for example **3x 80 GB** (A100/H100) or 3x 96 GB. 4x 48 GB (192 GB) is too tight for full GPU offload and was not tested. The `IQ2_XXS` build (211 GB) needs more.
 
 ## Environment variables
 

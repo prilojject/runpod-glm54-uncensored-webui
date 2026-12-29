@@ -11,9 +11,9 @@ if cmd == "balance":
     print(json.dumps(gql("query{myself{clientBalance currentSpendPerHr pods{id name desiredStatus costPerHr} networkVolumes{id name}}}")["data"]["myself"]))
 elif cmd == "deploy":
     gpu = sys.argv[2]; cloud = sys.argv[3] if len(sys.argv) > 3 else "COMMUNITY"
-    inp = {"cloudType": cloud, "gpuCount": int(os.environ.get("GPU_COUNT","1")), "gpuTypeId": gpu, "name": "deepseek-v41-flash-test",
-           "imageName": os.environ.get("IMAGE", "ghcr.io/prilojject/runpod-deepseek-v41-flash-webui:latest"), "containerDiskInGb": 30,
-           "volumeInGb": int(os.environ.get("VOL","270")), "volumeMountPath": "/workspace", "ports": "8080/http,8000/http,22/tcp",
+    inp = {"cloudType": cloud, "gpuCount": int(os.environ.get("GPU_COUNT","1")), "gpuTypeId": gpu, "name": "glm54-uncensored-test",
+           "imageName": os.environ.get("IMAGE", "ghcr.io/prilojject/runpod-glm54-uncensored-webui:latest"), "containerDiskInGb": 30,
+           "volumeInGb": int(os.environ.get("VOL","230")), "volumeMountPath": "/workspace", "ports": "8080/http,8000/http,22/tcp",
            "minVcpuCount": int(os.environ.get("MIN_VCPU","8")), "minMemoryInGb": int(os.environ.get("MIN_RAM","60")),
            "env": [{"key": "CTX_SIZE", "value": os.environ.get("CTX","32768")}]}
     if os.environ.get("CUDA_VERS"): inp["allowedCudaVersions"] = os.environ["CUDA_VERS"].split(",")

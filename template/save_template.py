@@ -2,19 +2,19 @@ import json, os, sys, urllib.request
 d = os.path.dirname(__file__)
 readme = open(os.path.join(d, "template-readme.md")).read()
 inp = {
-  "name": "DeepSeek-V4.1-Flash-1214 Uncensored (llama.cpp + Open WebUI)",
-  "imageName": "ghcr.io/prilojject/runpod-deepseek-v41-flash-webui:latest",
+  "name": "GLM-5.4 Uncensored (llama.cpp + Open WebUI)",
+  "imageName": "ghcr.io/prilojject/runpod-glm54-uncensored-webui:latest",
   "isPublic": True,
   "isServerless": False,
   "containerDiskInGb": 30,
-  "volumeInGb": 270,
+  "volumeInGb": 230,
   "volumeMountPath": "/workspace",
   "ports": "8080/http,8000/http,22/tcp",
   "dockerArgs": "",
   "env": [
-    {"key": "MODEL_REPO", "value": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF"},
+    {"key": "MODEL_REPO", "value": "AtomicChat/GLM-5.4-Uncensored-GSQ-RCO-GGUF"},
     {"key": "MODEL_REVISION", "value": "main"},
-    {"key": "MODEL_BUILD", "value": "IQ2_XXS-Engram-Q3_K"},
+    {"key": "MODEL_BUILD", "value": "IQ1_M"},
     {"key": "CTX_SIZE", "value": "32768"},
     {"key": "PARALLEL", "value": "1"},
     {"key": "REASONING_EFFORT", "value": "low"},
